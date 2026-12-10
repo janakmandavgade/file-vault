@@ -1,0 +1,73 @@
+[2026-10-29 03:22:01,789] DESKTOP-0RSDT89/INFO/locust.main: Starting Locust 2.47.0
+[2026-10-29 03:22:01,832] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_404f0e2c8a514585939ae2d501154a4f (index 0) reported as ready. 1 workers connected.
+[2026-10-29 03:22:01,833] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_134ff1048c2d4f108440a62baa1ad562 (index 1) reported as ready. 2 workers connected.
+[2026-10-29 03:22:01,833] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_84ed2eb7426142049dc368c69791ec6b (index 2) reported as ready. 3 workers connected.
+[2026-10-29 03:22:01,837] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_ffea8c6904ac4bbea802d8787d06ceb0 (index 3) reported as ready. 4 workers connected.
+[2026-10-29 03:22:02,830] DESKTOP-0RSDT89/INFO/locust.runners: Shape test starting.
+[2026-10-29 03:22:02,830] DESKTOP-0RSDT89/INFO/locust.runners: Shape worker starting
+[2026-10-29 03:22:02,831] DESKTOP-0RSDT89/INFO/locust.runners: Shape test updating to 100 users at 500.00 spawn rate
+[2026-10-29 03:22:02,831] DESKTOP-0RSDT89/INFO/locust.runners: Sending spawn jobs of 100 users at 500.00 spawn rate to 4 ready workers
+[2026-10-29 03:22:02,831] DESKTOP-0RSDT89/WARNING/locust.runners: Your selected spawn rate is very high (>100/worker), and this is known to sometimes cause issues. Do you really need to ramp up that fast?
+[2026-10-29 03:22:02,874] DESKTOP-0RSDT89/INFO/locust.runners: All users spawned: {"SteppedUser": 100} (100 total users)
+[2026-10-29 03:22:11,652] DESKTOP-0RSDT89/INFO/locust.runners: Shape test updating to 500 users at 500.00 spawn rate
+[2026-10-29 03:22:11,652] DESKTOP-0RSDT89/INFO/locust.runners: Sending spawn jobs of 500 users at 500.00 spawn rate to 4 ready workers
+[2026-10-29 03:22:11,653] DESKTOP-0RSDT89/WARNING/locust.runners: Your selected spawn rate is very high (>100/worker), and this is known to sometimes cause issues. Do you really need to ramp up that fast?
+[2026-10-29 03:22:11,695] DESKTOP-0RSDT89/INFO/locust.runners: All users spawned: {"SteppedUser": 500} (500 total users)
+[2026-10-29 03:22:19,659] DESKTOP-0RSDT89/INFO/locust.runners: Shape test updating to 1000 users at 500.00 spawn rate
+[2026-10-29 03:22:19,659] DESKTOP-0RSDT89/INFO/locust.runners: Sending spawn jobs of 1000 users at 500.00 spawn rate to 4 ready workers
+[2026-10-29 03:22:19,660] DESKTOP-0RSDT89/WARNING/locust.runners: Your selected spawn rate is very high (>100/worker), and this is known to sometimes cause issues. Do you really need to ramp up that fast?
+[2026-10-29 03:22:19,701] DESKTOP-0RSDT89/INFO/locust.runners: All users spawned: {"SteppedUser": 1000} (1000 total users)
+[2026-10-29 03:22:27,667] DESKTOP-0RSDT89/INFO/locust.runners: Shape test stopping
+[2026-10-29 03:22:27,668] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:22:27,668] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:22:27,668] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:22:27,668] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:22:28,169] DESKTOP-0RSDT89/INFO/locust.main: Shape test completed, shutting down
+[2026-10-29 03:22:29,211] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/files/ [upload duplicate]                                                   382     0(0.00%) |    109       2     681     18 |   16.04        0.00
+POST     /api/files/ [upload unique]                                                      358     0(0.00%) |     93       3     781     18 |   15.03        0.00
+GET      /api/files/?[combined filters]                                                   992     0(0.00%) |    102       3     683      8 |   41.64        0.00
+GET      /api/files/?page=[n]                                                            1955     0(0.00%) |     93       3     686      8 |   82.06        0.00
+GET      /api/files/?search=[term]                                                       1171     0(0.00%) |     86       2     690      7 |   49.15        0.00
+DELETE   /api/files/[id]/ [delete]                                                         56     0(0.00%) |     34       3     539     11 |    2.35        0.00
+GET      /api/files/[id]/download/                                                        109     0(0.00%) |     29       2     569      6 |    4.58        0.00
+GET      /api/files/stats/                                                                572     0(0.00%) |     89       2     685      6 |   24.01        0.00
+GET      /api/files/types/                                                               1000     0(0.00%) |    275      16     650    270 |   41.98        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6595     0(0.00%) |    120       2     781     14 |  276.84        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/files/ [upload duplicate]                                                         18     37     70    270    480    530    580    610    680    680    680    382
+POST     /api/files/ [upload unique]                                                            18     30     44    110    340    550    630    740    780    780    780    358
+GET      /api/files/?[combined filters]                                                          8     24     41    150    460    560    640    670    680    680    680    992
+GET      /api/files/?page=[n]                                                                    8     22     38    120    430    540    610    660    680    690    690   1955
+GET      /api/files/?search=[term]                                                               7     20     33     93    390    530    610    670    680    690    690   1171
+DELETE   /api/files/[id]/ [delete]                                                              11     27     42     47     60    120    160    540    540    540    540     56
+GET      /api/files/[id]/download/                                                               6     11     16     20     38    130    420    560    570    570    570    109
+GET      /api/files/stats/                                                                       6     21     34     99    430    550    630    670    690    690    690    572
+GET      /api/files/types/                                                                     270    350    400    430    510    550    580    610    650    650    650   1000
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             14     47    190    290    460    540    610    660    690    780    780   6595
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/path/to/file-vault/backend/venv/lib/python3.12/site-packages/locust/stats.py", line 1170, in stats_writer
+    self.requests_csv_filehandle.seek(requests_csv_data_start)
+ValueError: I/O operation on closed file.
+2026-10-29T03:22:29Z <Greenlet at 0x7e62aa39a200: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x7e62aa784ec0>>> failed with ValueError
+
+[2026-10-29 03:22:29,783] DESKTOP-0RSDT89/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0x7e62aa39a200: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x7e62aa784ec0>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/path/to/file-vault/backend/venv/lib/python3.12/site-packages/locust/stats.py", line 1170, in stats_writer
+    self.requests_csv_filehandle.seek(requests_csv_data_start)
+    ^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+[2026-10-29 03:22:32,916] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+[2026-10-29 03:22:32,916] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+[2026-10-29 03:22:32,918] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+[2026-10-29 03:22:32,929] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)

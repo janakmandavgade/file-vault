@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="63" failures="0" errors="0" time="35.76">
+  <testsuite name="src/components/FileUpload.test.tsx" errors="0" failures="0" skipped="0" timestamp="2026-10-29T16:57:35" time="10.392" tests="11">
+    <testcase classname="FileUpload" name="disables Upload until a file is chosen" time="0.038">
+    </testcase>
+    <testcase classname="FileUpload" name="uploads the chosen file, refreshes queries and reports success" time="0.048">
+    </testcase>
+    <testcase classname="FileUpload" name="explains a duplicate upload and the bytes saved" time="0.028">
+    </testcase>
+    <testcase classname="FileUpload" name="rejects files over 10 MB without calling the API" time="0.016">
+    </testcase>
+    <testcase classname="FileUpload" name="accepts a file of exactly 10 MB" time="0.017">
+    </testcase>
+    <testcase classname="FileUpload" name="shows the server error {&quot;file&quot;:[&quot;File is empty.&quot;]}" time="0.027">
+    </testcase>
+    <testcase classname="FileUpload" name="shows the server error {&quot;filename&quot;:[&quot;Name too long.&quot;]}" time="0.026">
+    </testcase>
+    <testcase classname="FileUpload" name="shows the server error {&quot;detail&quot;:&quot;Storage is full.&quot;}" time="0.025">
+    </testcase>
+    <testcase classname="FileUpload" name="shows the server error {}" time="0.025">
+    </testcase>
+    <testcase classname="FileUpload" name="selects a dropped file and notes when several are dropped" time="0.005">
+    </testcase>
+    <testcase classname="FileUpload" name="shows a busy state while uploading" time="0.032">
+    </testcase>
+  </testsuite>
+  <testsuite name="src/components/FileList.test.tsx" errors="0" failures="0" skipped="0" timestamp="2026-10-29T16:57:35" time="10.411" tests="13">
+    <testcase classname="FileList" name="lists files with type, size, duplicate badge and a download link" time="0.068">
+    </testcase>
+    <testcase classname="FileList" name="passes filters and page to the API" time="0.005">
+    </testcase>
+    <testcase classname="FileList" name="distinguishes an empty vault from no matches" time="0.014">
+    </testcase>
+    <testcase classname="FileList" name="uses singular &quot;file&quot; for one result" time="0.009">
+    </testcase>
+    <testcase classname="FileList" name="shows the field error from a 400 response" time="0.007">
+    </testcase>
+    <testcase classname="FileList" name="shows a generic message for other load errors" time="0.006">
+    </testcase>
+    <testcase classname="FileList" name="goes back to page 1 when the current page no longer exists" time="0.006">
+    </testcase>
+    <testcase classname="FileList" name="deletes a file and refreshes the list" time="0.034">
+    </testcase>
+    <testcase classname="FileList" name="explains a file already deleted by someone else" time="0.04">
+    </testcase>
+    <testcase classname="FileList" name="reports other delete failures" time="0.023">
+    </testcase>
+    <testcase classname="FileList" name="steps back a page after deleting its last file" time="0.029">
+    </testcase>
+    <testcase classname="FileList" name="paginates" time="0.031">
+    </testcase>
+    <testcase classname="FileList" name="hides pagination for a single page" time="0.008">
+    </testcase>
+  </testsuite>
+  <testsuite name="src/components/StorageStats.test.tsx" errors="0" failures="0" skipped="0" timestamp="2026-10-29T16:57:36" time="13.768" tests="3">
+    <testcase classname="StorageStats" name="shows savings from the API" time="0.031">
+    </testcase>
+    <testcase classname="StorageStats" name="does not highlight zero savings" time="0.01">
+    </testcase>
+    <testcase classname="StorageStats" name="shows placeholders while loading and an error on failure" time="0.007">
+    </testcase>
+  </testsuite>
+  <testsuite name="src/components/SearchFilters.test.tsx" errors="0" failures="0" skipped="0" timestamp="2026-10-29T16:57:36" time="16.862" tests="11">
+    <testcase classname="SearchFilters" name="sets min and max size in bytes, rounded so both bounds stay inclusive" time="0.122">
+    </testcase>
+    <testcase classname="SearchFilters" name="allows min equal to max" time="0.037">
+    </testcase>
+    <testcase classname="SearchFilters" name="flags a min larger than the max" time="0.037">
+    </testcase>
+    <testcase classname="SearchFilters" name="explains an equal range that holds no whole byte" time="0.043">
+    </testcase>
+    <testcase classname="SearchFilters" name="clears a size bound when the input is emptied" time="0.019">
+    </testcase>
+    <testcase classname="SearchFilters" name="updates the search text" time="0.027">
+    </testcase>
+    <testcase classname="SearchFilters" name="toggles file types from the API" time="0.057">
+    </testcase>
+    <testcase classname="SearchFilters" name="shows a hint when there are no types yet" time="0.004">
+    </testcase>
+    <testcase classname="SearchFilters" name="clamps future dates to today and flags a reversed range" time="0.088">
+    </testcase>
+    <testcase classname="SearchFilters" name="changes ordering" time="0.026">
+    </testcase>
+    <testcase classname="SearchFilters" name="clears every filter and empties the size inputs" time="0.041">
+    </testcase>
+  </testsuite>
+  <testsuite name="src/services/fileService.test.ts" errors="0" failures="0" skipped="0" timestamp="2026-10-29T16:57:40" time="12.525" tests="6">
+    <testcase classname="fileService getFiles" name="calls the same-origin API and sends only page, size and ordering by default" time="0.002">
+    </testcase>
+    <testcase classname="fileService getFiles" name="sends every set filter, trimming search and joining types" time="0.001">
+    </testcase>
+    <testcase classname="fileService getFiles" name="omits a whitespace-only search" time="0">
+    </testcase>
+    <testcase classname="fileService" name="uploads the real name in its own field, not the multipart filename" time="0.001">
+    </testcase>
+    <testcase classname="fileService" name="deletes by id" time="0.001">
+    </testcase>
+    <testcase classname="fileService" name="reads stats and types" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="src/utils/format.test.ts" errors="0" failures="0" skipped="0" timestamp="2026-10-29T16:57:44" time="13.606" tests="16">
+    <testcase classname="formatBytes" name="0 bytes is 0 B" time="0.001">
+    </testcase>
+    <testcase classname="formatBytes" name="1 bytes is 1 B" time="0.001">
+    </testcase>
+    <testcase classname="formatBytes" name="1023 bytes is 1023 B" time="0">
+    </testcase>
+    <testcase classname="formatBytes" name="1024 bytes is 1.00 KB" time="0">
+    </testcase>
+    <testcase classname="formatBytes" name="1536 bytes is 1.50 KB" time="0.001">
+    </testcase>
+    <testcase classname="formatBytes" name="10485760 bytes is 10.00 MB" time="0">
+    </testcase>
+    <testcase classname="formatBytes" name="5368709120 bytes is 5.00 GB" time="0">
+    </testcase>
+    <testcase classname="formatBytes" name="3377699720527872 bytes is 3072.00 TB" time="0">
+    </testcase>
+    <testcase classname="KB to bytes for inclusive size filters" name="converts whole KB exactly" time="0">
+    </testcase>
+    <testcase classname="KB to bytes for inclusive size filters" name="rounds the min up and the max down to whole bytes" time="0">
+    </testcase>
+    <testcase classname="KB to bytes for inclusive size filters" name="keeps zero" time="0">
+    </testcase>
+    <testcase classname="KB to bytes for inclusive size filters" name="treats &quot;&quot; as no bound" time="0">
+    </testcase>
+    <testcase classname="KB to bytes for inclusive size filters" name="treats &quot;abc&quot; as no bound" time="0">
+    </testcase>
+    <testcase classname="KB to bytes for inclusive size filters" name="treats &quot;-1&quot; as no bound" time="0.001">
+    </testcase>
+    <testcase classname="KB to bytes for inclusive size filters" name="treats &quot;-0.5&quot; as no bound" time="0">
+    </testcase>
+    <testcase classname="KB to bytes for inclusive size filters" name="includes files exactly at both bounds" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="src/hooks/useDebounce.test.ts" errors="0" failures="0" skipped="0" timestamp="2026-10-29T16:57:39" time="19.503" tests="3">
+    <testcase classname="useDebounce" name="returns the initial value immediately" time="0.008">
+    </testcase>
+    <testcase classname="useDebounce" name="updates only after the delay" time="0.004">
+    </testcase>
+    <testcase classname="useDebounce" name="keeps only the last of rapid changes" time="0.002">
+    </testcase>
+  </testsuite>
+</testsuites>

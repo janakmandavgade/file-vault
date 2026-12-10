@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+	<testsuite name="accounts.tests.test_auth.LoginTests-20261210124139" tests="9" file="accounts/tests/test_auth.py" time="3.744" timestamp="2026-12-10T12:41:43" failures="0" errors="0" skipped="0">
+		<testcase classname="accounts.tests.test_auth.LoginTests" name="test_anonymous_requests_get_401" time="0.180" timestamp="2026-12-10T12:41:39" file="accounts/tests/test_auth.py" line="92"/>
+		<testcase classname="accounts.tests.test_auth.LoginTests" name="test_authenticated_api_requires_csrf" time="0.297" timestamp="2026-12-10T12:41:40" file="accounts/tests/test_auth.py" line="117"/>
+		<testcase classname="accounts.tests.test_auth.LoginTests" name="test_inactive_user_cannot_login" time="0.257" timestamp="2026-12-10T12:41:40" file="accounts/tests/test_auth.py" line="86"/>
+		<testcase classname="accounts.tests.test_auth.LoginTests" name="test_login_and_logout" time="0.270" timestamp="2026-12-10T12:41:40" file="accounts/tests/test_auth.py" line="70"/>
+		<testcase classname="accounts.tests.test_auth.LoginTests" name="test_login_throttled" time="0.797" timestamp="2026-12-10T12:41:41" file="accounts/tests/test_auth.py" line="101"/>
+		<testcase classname="accounts.tests.test_auth.LoginTests" name="test_login_throttled_per_username" time="0.565" timestamp="2026-12-10T12:41:41" file="accounts/tests/test_auth.py" line="109"/>
+		<testcase classname="accounts.tests.test_auth.LoginTests" name="test_login_username_case_insensitive" time="0.262" timestamp="2026-12-10T12:41:42" file="accounts/tests/test_auth.py" line="76"/>
+		<testcase classname="accounts.tests.test_auth.LoginTests" name="test_password_change" time="0.736" timestamp="2026-12-10T12:41:42" file="accounts/tests/test_auth.py" line="129"/>
+		<testcase classname="accounts.tests.test_auth.LoginTests" name="test_wrong_password" time="0.380" timestamp="2026-12-10T12:41:43" file="accounts/tests/test_auth.py" line="79"/>
+	</testsuite>
+	<testsuite name="accounts.tests.test_auth.SignupTests-20261210124139" tests="8" file="accounts/tests/test_auth.py" time="1.304" timestamp="2026-12-10T12:41:44" failures="0" errors="0" skipped="0">
+		<testcase classname="accounts.tests.test_auth.SignupTests" name="test_duplicate_username_case_insensitive" time="0.181" timestamp="2026-12-10T12:41:43" file="accounts/tests/test_auth.py" line="25"/>
+		<testcase classname="accounts.tests.test_auth.SignupTests" name="test_invalid_usernames" time="0.084" timestamp="2026-12-10T12:41:43" file="accounts/tests/test_auth.py" line="31"/>
+		<testcase classname="accounts.tests.test_auth.SignupTests" name="test_password_is_hashed" time="0.242" timestamp="2026-12-10T12:41:43" file="accounts/tests/test_auth.py" line="18"/>
+		<testcase classname="accounts.tests.test_auth.SignupTests" name="test_signup_can_be_disabled" time="0.019" timestamp="2026-12-10T12:41:43" file="accounts/tests/test_auth.py" line="42"/>
+		<testcase classname="accounts.tests.test_auth.SignupTests" name="test_signup_logs_in_and_creates_root_folder" time="0.134" timestamp="2026-12-10T12:41:44" file="accounts/tests/test_auth.py" line="9"/>
+		<testcase classname="accounts.tests.test_auth.SignupTests" name="test_signup_requires_csrf" time="0.134" timestamp="2026-12-10T12:41:44" file="accounts/tests/test_auth.py" line="47"/>
+		<testcase classname="accounts.tests.test_auth.SignupTests" name="test_signup_throttled_per_ip" time="0.457" timestamp="2026-12-10T12:41:44" file="accounts/tests/test_auth.py" line="57"/>
+		<testcase classname="accounts.tests.test_auth.SignupTests" name="test_weak_password_rejected" time="0.054" timestamp="2026-12-10T12:41:44" file="accounts/tests/test_auth.py" line="36"/>
+	</testsuite>
+	<testsuite name="accounts.tests.test_auth.SingleSessionTests-20261210124139" tests="5" file="accounts/tests/test_auth.py" time="2.301" timestamp="2026-12-10T12:41:46" failures="0" errors="0" skipped="0">
+		<testcase classname="accounts.tests.test_auth.SingleSessionTests" name="test_logout_then_login_elsewhere" time="0.412" timestamp="2026-12-10T12:41:45" file="accounts/tests/test_auth.py" line="170"/>
+		<testcase classname="accounts.tests.test_auth.SingleSessionTests" name="test_new_login_ends_previous_session" time="0.403" timestamp="2026-12-10T12:41:45" file="accounts/tests/test_auth.py" line="148"/>
+		<testcase classname="accounts.tests.test_auth.SingleSessionTests" name="test_other_users_unaffected" time="0.531" timestamp="2026-12-10T12:41:46" file="accounts/tests/test_auth.py" line="164"/>
+		<testcase classname="accounts.tests.test_auth.SingleSessionTests" name="test_signup_session_replaced_by_login" time="0.421" timestamp="2026-12-10T12:41:46" file="accounts/tests/test_auth.py" line="159"/>
+		<testcase classname="accounts.tests.test_auth.SingleSessionTests" name="test_three_devices_only_last_survives" time="0.535" timestamp="2026-12-10T12:41:46" file="accounts/tests/test_auth.py" line="176"/>
+	</testsuite>
+	<testsuite name="chunkstore.tests.test_crypto_store.CryptoTests-20261210124139" tests="5" file="chunkstore/tests/test_crypto_store.py" time="0.007" timestamp="2026-12-10T12:41:46" failures="0" errors="0" skipped="0">
+		<testcase classname="chunkstore.tests.test_crypto_store.CryptoTests" name="test_key_rotation" time="0.001" timestamp="2026-12-10T12:41:46" file="chunkstore/tests/test_crypto_store.py" line="58"/>
+		<testcase classname="chunkstore.tests.test_crypto_store.CryptoTests" name="test_offset_reads" time="0.003" timestamp="2026-12-10T12:41:46" file="chunkstore/tests/test_crypto_store.py" line="35"/>
+		<testcase classname="chunkstore.tests.test_crypto_store.CryptoTests" name="test_round_trip_various_sizes" time="0.001" timestamp="2026-12-10T12:41:46" file="chunkstore/tests/test_crypto_store.py" line="27"/>
+		<testcase classname="chunkstore.tests.test_crypto_store.CryptoTests" name="test_tamper_detected" time="0.001" timestamp="2026-12-10T12:41:46" file="chunkstore/tests/test_crypto_store.py" line="41"/>
+		<testcase classname="chunkstore.tests.test_crypto_store.CryptoTests" name="test_truncation_and_append_detected" time="0.001" timestamp="2026-12-10T12:41:46" file="chunkstore/tests/test_crypto_store.py" line="50"/>
+	</testsuite>
+	<testsuite name="chunkstore.tests.test_crypto_store.GarbageCollectionTests-20261210124139" tests="6" file="chunkstore/tests/test_crypto_store.py" time="1.254" timestamp="2026-12-10T12:41:48" failures="0" errors="0" skipped="0">
+		<testcase classname="chunkstore.tests.test_crypto_store.GarbageCollectionTests" name="test_gc_removes_only_unreferenced_chunks" time="0.216" timestamp="2026-12-10T12:41:47" file="chunkstore/tests/test_crypto_store.py" line="112"/>
+		<testcase classname="chunkstore.tests.test_crypto_store.GarbageCollectionTests" name="test_gc_respects_grace_period" time="0.159" timestamp="2026-12-10T12:41:47" file="chunkstore/tests/test_crypto_store.py" line="124"/>
+		<testcase classname="chunkstore.tests.test_crypto_store.GarbageCollectionTests" name="test_open_upload_pins_chunks" time="0.148" timestamp="2026-12-10T12:41:47" file="chunkstore/tests/test_crypto_store.py" line="141"/>
+		<testcase classname="chunkstore.tests.test_crypto_store.GarbageCollectionTests" name="test_orphan_file_sweep" time="0.162" timestamp="2026-12-10T12:41:47" file="chunkstore/tests/test_crypto_store.py" line="162"/>
+		<testcase classname="chunkstore.tests.test_crypto_store.GarbageCollectionTests" name="test_reupload_after_gc_restores_bytes" time="0.202" timestamp="2026-12-10T12:41:47" file="chunkstore/tests/test_crypto_store.py" line="151"/>
+		<testcase classname="chunkstore.tests.test_crypto_store.GarbageCollectionTests" name="test_shared_chunk_survives_one_owner_deleting" time="0.368" timestamp="2026-12-10T12:41:48" file="chunkstore/tests/test_crypto_store.py" line="130"/>
+	</testsuite>
+	<testsuite name="chunkstore.tests.test_crypto_store.StoreTests-20261210124139" tests="3" file="chunkstore/tests/test_crypto_store.py" time="0.007" timestamp="2026-12-10T12:41:48" failures="0" errors="0" skipped="0">
+		<testcase classname="chunkstore.tests.test_crypto_store.StoreTests" name="test_ingest_and_commit_new_then_duplicate" time="0.004" timestamp="2026-12-10T12:41:48" file="chunkstore/tests/test_crypto_store.py" line="72"/>
+		<testcase classname="chunkstore.tests.test_crypto_store.StoreTests" name="test_missing_bytes_self_heal" time="0.002" timestamp="2026-12-10T12:41:48" file="chunkstore/tests/test_crypto_store.py" line="91"/>
+		<testcase classname="chunkstore.tests.test_crypto_store.StoreTests" name="test_truncated_stream" time="0.001" timestamp="2026-12-10T12:41:48" file="chunkstore/tests/test_crypto_store.py" line="86"/>
+	</testsuite>
+	<testsuite name="vault.tests.test_downloads.DownloadCacheTests-20261210124139" tests="14" file="vault/tests/test_downloads.py" time="4.689" timestamp="2026-12-10T12:41:52" failures="0" errors="0" skipped="0">
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_abandoned_download_leaves_no_partial_cache" time="0.191" timestamp="2026-12-10T12:41:48" file="vault/tests/test_downloads.py" line="124"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_cached_copy_is_encrypted_at_rest" time="0.195" timestamp="2026-12-10T12:41:48" file="vault/tests/test_downloads.py" line="35"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_corrupt_cache_entry_falls_back_to_chunks" time="0.203" timestamp="2026-12-10T12:41:48" file="vault/tests/test_downloads.py" line="144"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_delete_forgets_cache_key" time="0.187" timestamp="2026-12-10T12:41:49" file="vault/tests/test_downloads.py" line="107"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_eviction_keeps_cache_under_budget" time="0.308" timestamp="2026-12-10T12:41:49" file="vault/tests/test_downloads.py" line="87"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_first_download_assembles_and_caches" time="0.182" timestamp="2026-12-10T12:41:49" file="vault/tests/test_downloads.py" line="19"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_headers" time="0.181" timestamp="2026-12-10T12:41:49" file="vault/tests/test_downloads.py" line="43"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_identical_files_share_one_cache_entry" time="0.375" timestamp="2026-12-10T12:41:50" file="vault/tests/test_downloads.py" line="77"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_large_range_across_encryption_blocks" time="1.929" timestamp="2026-12-10T12:41:52" file="vault/tests/test_downloads.py" line="68"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_lock_holder_caches_others_stream" time="0.191" timestamp="2026-12-10T12:41:52" file="vault/tests/test_downloads.py" line="114"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_missing_chunk_bytes_is_an_error" time="0.183" timestamp="2026-12-10T12:41:52" file="vault/tests/test_downloads.py" line="137"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_range_requests_on_cached_file" time="0.198" timestamp="2026-12-10T12:41:52" file="vault/tests/test_downloads.py" line="51"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_rescan_rebuilds_lost_index" time="0.182" timestamp="2026-12-10T12:41:52" file="vault/tests/test_downloads.py" line="100"/>
+		<testcase classname="vault.tests.test_downloads.DownloadCacheTests" name="test_second_download_is_a_cache_hit_without_touching_chunks" time="0.186" timestamp="2026-12-10T12:41:52" file="vault/tests/test_downloads.py" line="27"/>
+	</testsuite>
+	<testsuite name="vault.tests.test_folders_files.FileApiTests-20261210124139" tests="5" file="vault/tests/test_folders_files.py" time="1.399" timestamp="2026-12-10T12:41:54" failures="0" errors="0" skipped="0">
+		<testcase classname="vault.tests.test_folders_files.FileApiTests" name="test_filters_search_and_ordering" time="0.267" timestamp="2026-12-10T12:41:53" file="vault/tests/test_folders_files.py" line="95"/>
+		<testcase classname="vault.tests.test_folders_files.FileApiTests" name="test_pagination" time="0.236" timestamp="2026-12-10T12:41:53" file="vault/tests/test_folders_files.py" line="118"/>
+		<testcase classname="vault.tests.test_folders_files.FileApiTests" name="test_rename_move_delete" time="0.200" timestamp="2026-12-10T12:41:53" file="vault/tests/test_folders_files.py" line="82"/>
+		<testcase classname="vault.tests.test_folders_files.FileApiTests" name="test_staff_sees_global_dedup_stats" time="0.329" timestamp="2026-12-10T12:41:54" file="vault/tests/test_folders_files.py" line="142"/>
+		<testcase classname="vault.tests.test_folders_files.FileApiTests" name="test_stats_show_own_dedup_savings" time="0.365" timestamp="2026-12-10T12:41:54" file="vault/tests/test_folders_files.py" line="126"/>
+	</testsuite>
+	<testsuite name="vault.tests.test_folders_files.FolderTests-20261210124139" tests="5" file="vault/tests/test_folders_files.py" time="0.893" timestamp="2026-12-10T12:41:55" failures="0" errors="0" skipped="0">
+		<testcase classname="vault.tests.test_folders_files.FolderTests" name="test_create_list_and_breadcrumbs" time="0.163" timestamp="2026-12-10T12:41:54" file="vault/tests/test_folders_files.py" line="23"/>
+		<testcase classname="vault.tests.test_folders_files.FolderTests" name="test_duplicate_names_conflict" time="0.166" timestamp="2026-12-10T12:41:54" file="vault/tests/test_folders_files.py" line="36"/>
+		<testcase classname="vault.tests.test_folders_files.FolderTests" name="test_no_cycles_and_root_protected" time="0.152" timestamp="2026-12-10T12:41:54" file="vault/tests/test_folders_files.py" line="49"/>
+		<testcase classname="vault.tests.test_folders_files.FolderTests" name="test_recursive_delete_frees_quota" time="0.260" timestamp="2026-12-10T12:41:55" file="vault/tests/test_folders_files.py" line="60"/>
+		<testcase classname="vault.tests.test_folders_files.FolderTests" name="test_rename_and_move" time="0.153" timestamp="2026-12-10T12:41:55" file="vault/tests/test_folders_files.py" line="42"/>
+	</testsuite>
+	<testsuite name="vault.tests.test_health_spa.HealthTests-20261210124139" tests="1" file="vault/tests/test_health_spa.py" time="0.018" timestamp="2026-12-10T12:41:55" failures="0" errors="0" skipped="0">
+		<testcase classname="vault.tests.test_health_spa.HealthTests" name="test_health_ok" time="0.018" timestamp="2026-12-10T12:41:55" file="vault/tests/test_health_spa.py" line="11"/>
+	</testsuite>
+	<testsuite name="vault.tests.test_health_spa.SpaAndHeadersTests-20261210124139" tests="3" file="vault/tests/test_health_spa.py" time="0.052" timestamp="2026-12-10T12:41:55" failures="0" errors="0" skipped="0">
+		<testcase classname="vault.tests.test_health_spa.SpaAndHeadersTests" name="test_admin_hidden_by_default" time="0.018" timestamp="2026-12-10T12:41:55" file="vault/tests/test_health_spa.py" line="34"/>
+		<testcase classname="vault.tests.test_health_spa.SpaAndHeadersTests" name="test_client_routes_serve_index" time="0.017" timestamp="2026-12-10T12:41:55" file="vault/tests/test_health_spa.py" line="19"/>
+		<testcase classname="vault.tests.test_health_spa.SpaAndHeadersTests" name="test_unknown_api_path_is_404_not_spa" time="0.017" timestamp="2026-12-10T12:41:55" file="vault/tests/test_health_spa.py" line="31"/>
+	</testsuite>
+	<testsuite name="vault.tests.test_isolation.IsolationTests-20261210124139" tests="6" file="vault/tests/test_isolation.py" time="1.940" timestamp="2026-12-10T12:41:57" failures="0" errors="0" skipped="0">
+		<testcase classname="vault.tests.test_isolation.IsolationTests" name="test_cannot_target_other_users_folder" time="0.336" timestamp="2026-12-10T12:41:55" file="vault/tests/test_isolation.py" line="49"/>
+		<testcase classname="vault.tests.test_isolation.IsolationTests" name="test_listing_shows_only_own_files" time="0.333" timestamp="2026-12-10T12:41:56" file="vault/tests/test_isolation.py" line="20"/>
+		<testcase classname="vault.tests.test_isolation.IsolationTests" name="test_other_users_objects_are_404" time="0.325" timestamp="2026-12-10T12:41:56" file="vault/tests/test_isolation.py" line="30"/>
+		<testcase classname="vault.tests.test_isolation.IsolationTests" name="test_row_level_security_blocks_inserting_for_someone_else" time="0.330" timestamp="2026-12-10T12:41:56" file="vault/tests/test_isolation.py" line="91"/>
+		<testcase classname="vault.tests.test_isolation.IsolationTests" name="test_row_level_security_blocks_raw_sql" time="0.295" timestamp="2026-12-10T12:41:57" file="vault/tests/test_isolation.py" line="66"/>
+		<testcase classname="vault.tests.test_isolation.IsolationTests" name="test_stats_are_per_user" time="0.320" timestamp="2026-12-10T12:41:57" file="vault/tests/test_isolation.py" line="58"/>
+	</testsuite>
+	<testsuite name="vault.tests.test_maintenance.MaintenanceCommandTests-20261210124139" tests="1" file="vault/tests/test_maintenance.py" time="0.231" timestamp="2026-12-10T12:41:57" failures="0" errors="0" skipped="0">
+		<testcase classname="vault.tests.test_maintenance.MaintenanceCommandTests" name="test_full_cycle" time="0.231" timestamp="2026-12-10T12:41:57" file="vault/tests/test_maintenance.py" line="15"/>
+	</testsuite>
+	<testsuite name="vault.tests.test_uploads.QuotaTests-20261210124139" tests="4" file="vault/tests/test_uploads.py" time="0.677" timestamp="2026-12-10T12:41:58" failures="0" errors="0" skipped="0">
+		<testcase classname="vault.tests.test_uploads.QuotaTests" name="test_dedup_still_counts_logical_size" time="0.187" timestamp="2026-12-10T12:41:57" file="vault/tests/test_uploads.py" line="237"/>
+		<testcase classname="vault.tests.test_uploads.QuotaTests" name="test_delete_frees_quota" time="0.186" timestamp="2026-12-10T12:41:57" file="vault/tests/test_uploads.py" line="244"/>
+		<testcase classname="vault.tests.test_uploads.QuotaTests" name="test_open_uploads_reserve_quota" time="0.144" timestamp="2026-12-10T12:41:58" file="vault/tests/test_uploads.py" line="233"/>
+		<testcase classname="vault.tests.test_uploads.QuotaTests" name="test_quota_enforced_at_start" time="0.160" timestamp="2026-12-10T12:41:58" file="vault/tests/test_uploads.py" line="227"/>
+	</testsuite>
+	<testsuite name="vault.tests.test_uploads.UploadProtocolTests-20261210124139" tests="20" file="vault/tests/test_uploads.py" time="3.749" timestamp="2026-12-10T12:42:02" failures="0" errors="0" skipped="0">
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_abort" time="0.159" timestamp="2026-12-10T12:41:58" file="vault/tests/test_uploads.py" line="185"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_complete_is_idempotent" time="0.187" timestamp="2026-12-10T12:41:58" file="vault/tests/test_uploads.py" line="136"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_cross_user_dedup_is_server_side_only" time="0.346" timestamp="2026-12-10T12:41:58" file="vault/tests/test_uploads.py" line="77">
+			<!--Bob must upload content Alice already has (no existence oracle),
+        yet the bytes are stored once.-->
+		</testcase>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_duplicate_chunks_within_one_file_stored_once" time="0.167" timestamp="2026-12-10T12:41:59" file="vault/tests/test_uploads.py" line="48"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_expired_session" time="0.141" timestamp="2026-12-10T12:41:59" file="vault/tests/test_uploads.py" line="194"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_hash_mismatch_rejected" time="0.142" timestamp="2026-12-10T12:41:59" file="vault/tests/test_uploads.py" line="148"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_index_out_of_range" time="0.138" timestamp="2026-12-10T12:41:59" file="vault/tests/test_uploads.py" line="165"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_manifest_validation" time="0.136" timestamp="2026-12-10T12:41:59" file="vault/tests/test_uploads.py" line="170"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_max_file_size" time="0.131" timestamp="2026-12-10T12:41:59" file="vault/tests/test_uploads.py" line="180"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_missing_lists_every_chunk_for_new_content" time="0.139" timestamp="2026-12-10T12:41:59" file="vault/tests/test_uploads.py" line="41"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_name_conflicts_get_numbered" time="0.199" timestamp="2026-12-10T12:42:00" file="vault/tests/test_uploads.py" line="202"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_names_are_sanitized" time="0.154" timestamp="2026-12-10T12:42:00" file="vault/tests/test_uploads.py" line="206"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_partial_overlap_sends_only_new_chunks" time="0.185" timestamp="2026-12-10T12:42:00" file="vault/tests/test_uploads.py" line="69"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_put_is_idempotent" time="0.181" timestamp="2026-12-10T12:42:00" file="vault/tests/test_uploads.py" line="127"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_resume_after_interruption" time="0.192" timestamp="2026-12-10T12:42:00" file="vault/tests/test_uploads.py" line="95"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_resume_from_another_login" time="0.296" timestamp="2026-12-10T12:42:01" file="vault/tests/test_uploads.py" line="114"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_round_trip_sizes" time="0.337" timestamp="2026-12-10T12:42:01" file="vault/tests/test_uploads.py" line="28"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_same_user_reupload_sends_nothing" time="0.208" timestamp="2026-12-10T12:42:01" file="vault/tests/test_uploads.py" line="61"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_upload_into_folder" time="0.166" timestamp="2026-12-10T12:42:01" file="vault/tests/test_uploads.py" line="211"/>
+		<testcase classname="vault.tests.test_uploads.UploadProtocolTests" name="test_wrong_length_rejected" time="0.145" timestamp="2026-12-10T12:42:02" file="vault/tests/test_uploads.py" line="157"/>
+	</testsuite>
+	<testsuite name="vault.tests.concurrency.test_multi_user.MultiUserTests-20261210124139" tests="6" file="vault/tests/concurrency/test_multi_user.py" time="11.606" timestamp="2026-12-10T12:42:13" failures="0" errors="0" skipped="0">
+		<testcase classname="vault.tests.concurrency.test_multi_user.MultiUserTests" name="test_concurrent_first_downloads_build_one_cache_entry" time="1.408" timestamp="2026-12-10T12:42:03" file="vault/tests/concurrency/test_multi_user.py" line="163"/>
+		<testcase classname="vault.tests.concurrency.test_multi_user.MultiUserTests" name="test_concurrent_logins_leave_exactly_one_session" time="1.339" timestamp="2026-12-10T12:42:04" file="vault/tests/concurrency/test_multi_user.py" line="148"/>
+		<testcase classname="vault.tests.concurrency.test_multi_user.MultiUserTests" name="test_concurrent_users_upload_list_download" time="4.487" timestamp="2026-12-10T12:42:09" file="vault/tests/concurrency/test_multi_user.py" line="30"/>
+		<testcase classname="vault.tests.concurrency.test_multi_user.MultiUserTests" name="test_gc_racing_uploads_and_deletes_never_loses_data" time="1.854" timestamp="2026-12-10T12:42:11" file="vault/tests/concurrency/test_multi_user.py" line="106"/>
+		<testcase classname="vault.tests.concurrency.test_multi_user.MultiUserTests" name="test_same_user_parallel_uploads_of_same_content" time="1.369" timestamp="2026-12-10T12:42:12" file="vault/tests/concurrency/test_multi_user.py" line="90"/>
+		<testcase classname="vault.tests.concurrency.test_multi_user.MultiUserTests" name="test_users_cannot_see_each_other_under_load" time="1.149" timestamp="2026-12-10T12:42:13" file="vault/tests/concurrency/test_multi_user.py" line="74"/>
+	</testsuite>
+</testsuites>

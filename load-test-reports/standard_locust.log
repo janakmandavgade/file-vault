@@ -1,0 +1,47 @@
+[2026-10-29 03:21:42,027] DESKTOP-0RSDT89/INFO/locust.main: Starting Locust 2.47.0
+[2026-10-29 03:21:42,064] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_25cb7213668145af8b38a6c336b000e2 (index 0) reported as ready. 1 workers connected.
+[2026-10-29 03:21:42,064] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_c7cac828e52e4efba8534bf0f4828c05 (index 1) reported as ready. 2 workers connected.
+[2026-10-29 03:21:42,065] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_bfcbd66d62094e4d97aaf21a93f92174 (index 2) reported as ready. 3 workers connected.
+[2026-10-29 03:21:42,065] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_3197a559eb7b4f6796042f7fd8934130 (index 3) reported as ready. 4 workers connected.
+[2026-10-29 03:21:43,061] DESKTOP-0RSDT89/INFO/locust.main: Run time limit set to 15 seconds
+[2026-10-29 03:21:43,064] DESKTOP-0RSDT89/INFO/locust.runners: Sending spawn jobs of 50 users at 25.00 spawn rate to 4 ready workers
+[2026-10-29 03:21:44,117] DESKTOP-0RSDT89/INFO/locust.runners: All users spawned: {"FileVaultUser": 50} (50 total users)
+[2026-10-29 03:21:58,062] DESKTOP-0RSDT89/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-29 03:21:58,064] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:21:58,064] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:21:58,064] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:21:58,064] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:21:59,111] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+[2026-10-29 03:21:59,434] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+[2026-10-29 03:21:59,510] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/files/ [upload duplicate]                                                    24     0(0.00%) |      9       4      48      5 |    1.72        0.00
+POST     /api/files/ [upload unique]                                                       28     0(0.00%) |     17       4      39     17 |    2.00        0.00
+GET      /api/files/?[combined filters]                                                    66     0(0.00%) |      8       4      38      5 |    4.72        0.00
+GET      /api/files/?page=[n]                                                             121     0(0.00%) |      6       3      37      4 |    8.65        0.00
+GET      /api/files/?search=[term]                                                         65     0(0.00%) |      5       3      25      5 |    4.65        0.00
+DELETE   /api/files/[id]/ [delete]                                                          4     0(0.00%) |      6       4       7      7 |    0.29        0.00
+GET      /api/files/[id]/download/                                                          5     0(0.00%) |      3       3       5      3 |    0.36        0.00
+GET      /api/files/stats/                                                                 24     0(0.00%) |      4       2      23      3 |    1.72        0.00
+GET      /api/files/types/                                                                 50     0(0.00%) |     12       3      22     12 |    3.57        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       387     0(0.00%) |      8       2      48      5 |   27.67        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/files/ [upload duplicate]                                                          5      6     11     12     22     26     49     49     49     49     49     24
+POST     /api/files/ [upload unique]                                                            17     25     30     31     36     39     40     40     40     40     40     28
+GET      /api/files/?[combined filters]                                                          5      5      6      6     19     36     36     39     39     39     39     66
+GET      /api/files/?page=[n]                                                                    4      5      5      5     15     22     30     30     37     37     37    121
+GET      /api/files/?search=[term]                                                               5      5      5      5      6     10     24     25     25     25     25     65
+DELETE   /api/files/[id]/ [delete]                                                               7      7      8      8      8      8      8      8      8      8      8      4
+GET      /api/files/[id]/download/                                                               3      4      4      5      5      5      5      5      5      5      5      5
+GET      /api/files/stats/                                                                       3      3      3      3      5     16     24     24     24     24     24     24
+GET      /api/files/types/                                                                      12     14     16     17     19     20     22     22     22     22     22     50
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              5      6      8     12     19     27     36     39     49     49     49    387
+
+[2026-10-29 03:21:59,655] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+[2026-10-29 03:21:59,689] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)

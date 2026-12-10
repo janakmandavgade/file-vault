@@ -1,0 +1,197 @@
+# File Vault: Postgres + Redis + Django/gunicorn (serves the SPA via WhiteNoise)
+# + maintenance worker, optional Caddy for HTTPS.
+#
+#   docker compose up -d --build                  # http://127.0.0.1:8000
+#   docker compose --profile tls up -d --build    # https://$DOMAIN via Caddy
+#
+# Every image is multi-arch (amd64 + arm64): the same file runs on a PC and
+# on an Oracle Ampere A1 VM. Secrets come from .env (see .env.example).
+
+name: filevault
+
+x-app-env: &app-env
+  DJANGO_DEBUG: "false"
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in .env}
+  DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-*}
+  DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
+  DJANGO_SECURE_COOKIES: ${DJANGO_SECURE_COOKIES:-false}
+  DJANGO_BEHIND_TLS_PROXY: ${DJANGO_BEHIND_TLS_PROXY:-false}
+  TRUSTED_PROXY_COUNT: ${TRUSTED_PROXY_COUNT:-0}
+  FILE_ENCRYPTION_KEY: ${FILE_ENCRYPTION_KEY:?set FILE_ENCRYPTION_KEY in .env}
+  FILE_ENCRYPTION_OLD_KEYS: ${FILE_ENCRYPTION_OLD_KEYS:-}
+  DATABASE_URL: postgres://vault_app:${VAULT_APP_PASSWORD}@postgres:5432/vault
+  MIGRATE_DATABASE_URL: postgres://vault_owner:${VAULT_OWNER_PASSWORD}@postgres:5432/vault
+  REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+  VAULT_DATA_ROOT: /data
+  SIGNUP_ENABLED: ${SIGNUP_ENABLED:-true}
+  ADMIN_ENABLED: ${ADMIN_ENABLED:-false}
+  DEFAULT_USER_QUOTA: ${DEFAULT_USER_QUOTA:-524288000}
+  MAX_FILE_SIZE: ${MAX_FILE_SIZE:-524288000}
+  CHUNK_SIZE: ${CHUNK_SIZE:-4194304}
+  DLCACHE_MAX_BYTES: ${DLCACHE_MAX_BYTES:-10737418240}
+  STORAGE_MAX_USAGE_PERCENT: ${STORAGE_MAX_USAGE_PERCENT:-95}
+  THROTTLE_LOGIN_IP: ${THROTTLE_LOGIN_IP:-10/min}
+  THROTTLE_LOGIN_USER: ${THROTTLE_LOGIN_USER:-20/hour}
+  THROTTLE_SIGNUP_IP: ${THROTTLE_SIGNUP_IP:-10/hour}
+  THROTTLE_CHUNK_UPLOAD: ${THROTTLE_CHUNK_UPLOAD:-1200/min}
+  THROTTLE_USER: ${THROTTLE_USER:-600/min}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      VAULT_OWNER_PASSWORD: ${VAULT_OWNER_PASSWORD:?set VAULT_OWNER_PASSWORD in .env}
+      VAULT_APP_PASSWORD: ${VAULT_APP_PASSWORD:?set VAULT_APP_PASSWORD in .env}
+      VAULT_DB: vault
+    # Tuned for a 2 OCPU / 12 GB VM shared with the rest of the stack.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - effective_cache_size=2GB
+      - -c
+      - work_mem=8MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - max_connections=60
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - wal_compression=on
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - log_min_duration_statement=1000
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - pgrun:/var/run/postgresql   # Unix socket, shared with db-roles
+      - ./deploy/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    networks: [backend]
+    mem_limit: 1g
+    shm_size: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d vault"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # One-shot: syncs role passwords with .env on every `up` (initdb/ only runs
+  # on an empty volume). Talks to Postgres over the shared Unix socket.
+  db-roles:
+    image: postgres:16-alpine
+    user: postgres
+    entrypoint: ["/bin/sh", "/sync-roles.sh"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      VAULT_OWNER_PASSWORD: ${VAULT_OWNER_PASSWORD:?set VAULT_OWNER_PASSWORD in .env}
+      VAULT_APP_PASSWORD: ${VAULT_APP_PASSWORD:?set VAULT_APP_PASSWORD in .env}
+      VAULT_DB: vault
+    volumes:
+      - pgrun:/var/run/postgresql
+      - ./deploy/postgres/sync-roles.sh:/sync-roles.sh:ro
+    network_mode: none
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+  redis:
+    image: redis:7-alpine
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+    # Small and evicting only keys with a TTL. Snapshots keep the download
+    # cache index across restarts (it is rebuilt from disk if lost anyway).
+    command:
+      - sh
+      - -c
+      - >-
+        exec redis-server --requirepass "$$REDIS_PASSWORD"
+        --maxmemory 128mb --maxmemory-policy volatile-lru
+        --save 300 10 --appendonly no --dir /data
+    volumes:
+      - redisdata:/data
+    networks: [backend]
+    mem_limit: 192m
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: app
+    image: filevault-app:latest
+    environment:
+      <<: *app-env
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-3}
+      GUNICORN_THREADS: ${GUNICORN_THREADS:-8}
+    volumes:
+      - vaultdata:/data
+    networks: [edge, backend]
+    ports:
+      # 127.0.0.1 by default: reach it through Caddy, or set APP_BIND=0.0.0.0
+      # to expose plain HTTP (e.g. on a LAN or for a first test).
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8000}:8000"
+    depends_on:
+      postgres: {condition: service_healthy}
+      db-roles: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    mem_limit: 1g
+    restart: unless-stopped
+
+  worker:
+    image: filevault-app:latest
+    command: ["worker"]
+    environment:
+      <<: *app-env
+      MAINTENANCE_INTERVAL: ${MAINTENANCE_INTERVAL:-600}
+    volumes:
+      - vaultdata:/data
+    networks: [backend]
+    depends_on:
+      app: {condition: service_healthy}
+    healthcheck:
+      disable: true
+    mem_limit: 256m
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: [tls]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}  # set DOMAIN in .env for real certificates
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    networks: [edge]
+    depends_on:
+      app: {condition: service_healthy}
+    mem_limit: 128m
+    restart: unless-stopped
+
+networks:
+  # Public-facing: Caddy and the app.
+  edge: {}
+  # Databases only. internal: no route to the outside world, no published ports.
+  backend:
+    internal: true
+
+volumes:
+  pgdata: {}
+  pgrun: {}
+  redisdata: {}
+  vaultdata: {}
+  caddydata: {}
+  caddyconfig: {}

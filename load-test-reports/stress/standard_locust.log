@@ -1,0 +1,47 @@
+[2026-10-29 03:28:35,753] DESKTOP-0RSDT89/INFO/locust.main: Starting Locust 2.47.0
+[2026-10-29 03:28:35,787] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_759e8d73a2f345bcaf8c8d740c7e288d (index 0) reported as ready. 1 workers connected.
+[2026-10-29 03:28:35,788] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_010c73efa0504354b6950a89550c23ff (index 1) reported as ready. 2 workers connected.
+[2026-10-29 03:28:35,788] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_34741e52034e4dcfa0264a6437475dc6 (index 2) reported as ready. 3 workers connected.
+[2026-10-29 03:28:35,791] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_da7aa47290ba4330bc136a0560b8c8c8 (index 3) reported as ready. 4 workers connected.
+[2026-10-29 03:28:36,778] DESKTOP-0RSDT89/INFO/locust.main: Run time limit set to 120 seconds
+[2026-10-29 03:28:36,779] DESKTOP-0RSDT89/INFO/locust.runners: Sending spawn jobs of 50 users at 5.00 spawn rate to 4 ready workers
+[2026-10-29 03:28:45,854] DESKTOP-0RSDT89/INFO/locust.runners: All users spawned: {"FileVaultUser": 50} (50 total users)
+[2026-10-29 03:30:40,198] DESKTOP-0RSDT89/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-29 03:30:40,199] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:30:40,199] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:30:40,199] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:30:40,199] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:30:41,241] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+[2026-10-29 03:30:41,743] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+POST     /api/files/ [upload duplicate]                                                   182     0(0.00%) |      5       3      44      5 |    1.49        0.00
+POST     /api/files/ [upload unique]                                                      194     0(0.00%) |      6       4      24      6 |    1.58        0.00
+GET      /api/files/?[combined filters]                                                   437     0(0.00%) |      5       4      14      5 |    3.57        0.00
+GET      /api/files/?page=[n]                                                             907     0(0.00%) |      4       3      45      4 |    7.40        0.00
+GET      /api/files/?search=[term]                                                        565     0(0.00%) |      4       2      21      5 |    4.61        0.00
+DELETE   /api/files/[id]/ [delete]                                                         81     0(0.00%) |      5       4      17      6 |    0.66        0.00
+GET      /api/files/[id]/download/                                                        147     0(0.00%) |      3       2       7      3 |    1.20        0.00
+GET      /api/files/stats/                                                                299     0(0.00%) |      3       2       7      3 |    2.44        0.00
+GET      /api/files/types/                                                                 50     0(0.00%) |      3       2       7      3 |    0.41        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2862     0(0.00%) |      4       2      45      5 |   23.36        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/files/ [upload duplicate]                                                          5      5      6      6      7      8     12     24     45     45     45    182
+POST     /api/files/ [upload unique]                                                             6      6      7      7      8     10     11     19     25     25     25    194
+GET      /api/files/?[combined filters]                                                          5      6      6      6      6      7      8      9     15     15     15    437
+GET      /api/files/?page=[n]                                                                    4      5      5      5      5      6      8      9     46     46     46    907
+GET      /api/files/?search=[term]                                                               5      5      5      5      6      6      7      9     21     21     21    565
+DELETE   /api/files/[id]/ [delete]                                                               6      6      6      6      7      9      9     17     17     17     17     81
+GET      /api/files/[id]/download/                                                               3      4      4      4      4      5      6      7      7      7      7    147
+GET      /api/files/stats/                                                                       3      4      4      4      4      4      5      7      8      8      8    299
+GET      /api/files/types/                                                                       3      4      5      5      5      6      8      8      8      8      8     50
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              5      5      5      6      6      7      8     10     25     46     46   2862
+
+[2026-10-29 03:30:41,814] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+[2026-10-29 03:30:41,884] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+[2026-10-29 03:30:41,955] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)

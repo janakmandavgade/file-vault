@@ -1,0 +1,22 @@
+# Build context is the repo root; send only what the Dockerfile copies.
+**/node_modules
+**/__pycache__
+**/*.py[cod]
+**/.env
+**/.env.*
+!.env.example
+backend/venv
+backend/vaultdata
+backend/staticfiles
+backend/frontend_build
+frontend/build
+frontend/test-results
+frontend/playwright-report
+test_reports
+load-test-reports
+docs
+*.zip
+*.docx
+*.pdf
+Notes.txt
+.git

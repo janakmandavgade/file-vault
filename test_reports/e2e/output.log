@@ -1,0 +1,278 @@
+time="2026-10-29T16:58:06Z" level=warning msg="Warning: No resource found to remove for project \"filevault-e2e\"."
+ Image filevault-e2e-frontend Building 
+ Image filevault-e2e-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.18kB done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.76kB 0.0s done
+#2 DONE 0.0s
+
+#3 [frontend internal] load metadata for docker.io/library/node:22.23.1-slim
+#3 DONE 0.0s
+
+#4 [backend internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.78kB 0.0s done
+#4 DONE 0.0s
+
+#5 [backend internal] load metadata for docker.io/library/python:3.12.3-slim
+#5 DONE 0.0s
+
+#6 [frontend internal] load .dockerignore
+#6 transferring context: 222B 0.0s done
+#6 DONE 0.0s
+
+#7 [frontend build 1/6] FROM docker.io/library/node:22.23.1-slim
+#7 DONE 0.0s
+
+#8 [backend internal] load .dockerignore
+#8 transferring context: 275B 0.0s done
+#8 DONE 0.0s
+
+#9 [backend stage-0 1/9] FROM docker.io/library/python:3.12.3-slim
+#9 DONE 0.0s
+
+#10 [backend internal] load build context
+#10 ...
+
+#11 [frontend internal] load build context
+#11 transferring context: 685.45kB 0.1s done
+#11 DONE 0.1s
+
+#12 [frontend build 2/6] WORKDIR /app
+#12 CACHED
+
+#13 [frontend build 3/6] COPY package.json package-lock.json ./
+#13 DONE 0.0s
+
+#10 [backend internal] load build context
+#10 transferring context: 17.82kB 0.3s done
+#10 DONE 0.3s
+
+#14 [backend stage-0 2/9] WORKDIR /app
+#14 CACHED
+
+#15 [backend stage-0 3/9] RUN groupadd --system app && useradd --system --gid app --home-dir /app app
+#15 CACHED
+
+#16 [backend stage-0 4/9] COPY requirements.txt .
+#16 CACHED
+
+#17 [backend stage-0 5/9] RUN --mount=type=cache,target=/root/.cache/pip     --mount=type=bind,source=.,target=/ctx     if ls /ctx/wheels/*.whl >/dev/null 2>&1; then         pip install --no-index --find-links /ctx/wheels -r requirements.txt;     else         pip install --retries 10 --timeout 60 -r requirements.txt;     fi
+#17 0.985 Looking in links: /ctx/wheels
+#17 0.993 Processing /ctx/wheels/django-4.2.30-py3-none-any.whl (from -r requirements.txt (line 3))
+#17 1.014 Processing /ctx/wheels/djangorestframework-3.17.2-py3-none-any.whl (from -r requirements.txt (line 4))
+#17 1.020 Processing /ctx/wheels/django_filter-24.3-py3-none-any.whl (from -r requirements.txt (line 5))
+#17 1.025 Processing /ctx/wheels/django_cors_headers-4.9.0-py3-none-any.whl (from -r requirements.txt (line 6))
+#17 1.030 Processing /ctx/wheels/gunicorn-26.2.0-py3-none-any.whl (from -r requirements.txt (line 7))
+#17 1.034 Processing /ctx/wheels/python_dotenv-1.2.4-py3-none-any.whl (from -r requirements.txt (line 8))
+#17 1.039 Processing /ctx/wheels/whitenoise-6.12.0-py3-none-any.whl (from -r requirements.txt (line 9))
+#17 1.043 Processing /ctx/wheels/pathspec-0.11.2-py3-none-any.whl (from -r requirements.txt (line 10))
+#17 1.047 Processing /ctx/wheels/cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (from -r requirements.txt (line 11))
+#17 1.055 Processing /ctx/wheels/asgiref-3.13.0-py3-none-any.whl (from -r requirements.txt (line 13))
+#17 1.059 Processing /ctx/wheels/sqlparse-0.6.0-py3-none-any.whl (from -r requirements.txt (line 14))
+#17 1.064 Processing /ctx/wheels/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r requirements.txt (line 15))
+#17 1.077 Processing /ctx/wheels/pycparser-3.12-py3-none-any.whl (from -r requirements.txt (line 16))
+#17 1.167 Installing collected packages: whitenoise, sqlparse, python-dotenv, pycparser, pathspec, gunicorn, asgiref, Django, cffi, djangorestframework, django-filter, django-cors-headers, cryptography
+#17 2.961 Successfully installed Django-4.2.30 asgiref-3.13.0 cffi-2.1.1 cryptography-50.0.2 django-cors-headers-4.9.0 django-filter-24.3 djangorestframework-3.17.2 gunicorn-26.2.0 pathspec-0.11.2 pycparser-3.12 python-dotenv-1.2.4 sqlparse-0.6.0 whitenoise-6.12.0
+#17 2.961 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#17 DONE 3.1s
+
+#18 [frontend build 4/6] RUN --mount=type=cache,target=/root/.npm     npm ci --legacy-peer-deps --no-audit --no-fund
+#18 2.290 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#18 2.329 npm warn deprecated stable@0.1.8: Modern JS already guarantees Array#sort() is a stable sort, so this library is deprecated. See the compatibility table on MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#browser_compatibility
+#18 2.361 npm warn deprecated @babel/plugin-proposal-private-methods@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-private-methods instead.
+#18 2.361 npm warn deprecated @babel/plugin-proposal-numeric-separator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-numeric-separator instead.
+#18 2.361 npm warn deprecated @babel/plugin-proposal-class-properties@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-class-properties instead.
+#18 2.361 npm warn deprecated @babel/plugin-proposal-nullish-coalescing-operator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-nullish-coalescing-operator instead.
+#18 2.406 npm warn deprecated rollup-plugin-terser@7.0.2: This package has been deprecated and is no longer maintained. Please use @rollup/plugin-terser
+#18 2.427 npm warn deprecated @humanwhocodes/config-array@0.13.0: Use @eslint/config-array instead
+#18 2.442 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+#18 2.521 npm warn deprecated abab@2.0.6: Use your platform's native atob() and btoa() methods instead
+#18 2.525 npm warn deprecated @babel/plugin-proposal-optional-chaining@7.21.0: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-chaining instead.
+#18 2.525 npm warn deprecated @babel/plugin-proposal-private-property-in-object@7.21.11: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-private-property-in-object instead.
+#18 2.542 npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+#18 2.611 npm warn deprecated q@1.5.1: You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.
+#18 2.611 npm warn deprecated
+#18 2.611 npm warn deprecated (For a CapTP with native promises, see @endo/eventual-send and @endo/captp)
+#18 2.682 npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+#18 2.696 npm warn deprecated domexception@2.0.1: Use your platform's native DOMException instead
+#18 2.740 npm warn deprecated w3c-hr-time@1.0.2: Use your platform's native performance.now() and performance.timeOrigin.
+#18 2.769 npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead
+#18 2.960 npm warn deprecated workbox-cacheable-response@6.6.0: workbox-background-sync@6.6.0
+#18 3.041 npm warn deprecated workbox-google-analytics@6.6.0: It is not compatible with newer versions of GA starting with v4, as long as you are using GAv3 it should be ok, but the package is not longer being maintained
+#18 ...
+
+#19 [backend stage-0 6/9] COPY manage.py start.sh ./
+#19 DONE 0.1s
+
+#20 [backend stage-0 7/9] COPY core ./core
+#20 DONE 0.0s
+
+#21 [backend stage-0 8/9] COPY files ./files
+#21 DONE 0.0s
+
+#22 [backend stage-0 9/9] RUN mkdir -p media data staticfiles     && python manage.py collectstatic --noinput     && chown -R app:app media data     && chmod +x start.sh
+#22 0.814 
+#22 0.814 152 static files copied to '/app/staticfiles', 438 post-processed.
+#22 DONE 0.9s
+
+#18 [frontend build 4/6] RUN --mount=type=cache,target=/root/.npm     npm ci --legacy-peer-deps --no-audit --no-fund
+#18 3.736 npm warn deprecated svgo@1.3.2: This SVGO version is no longer supported. Upgrade to v2.x.x.
+#18 ...
+
+#23 [backend] exporting to image
+#23 exporting layers 0.5s done
+#23 writing image sha256:af3270158f37d7edfad70b2d945617f61feaea949fab81ad425d00768cac264b done
+#23 naming to docker.io/library/filevault-e2e-backend done
+#23 DONE 0.5s
+
+#24 [backend] resolving provenance for metadata file
+#24 DONE 0.0s
+
+#18 [frontend build 4/6] RUN --mount=type=cache,target=/root/.npm     npm ci --legacy-peer-deps --no-audit --no-fund
+#18 5.534 npm warn deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#18 7.874 
+#18 7.874 added 1368 packages in 8s
+#18 DONE 8.0s
+
+#25 [frontend build 5/6] COPY . .
+#25 DONE 0.0s
+
+#26 [frontend build 6/6] RUN case "/api" in       http://*|https://*)         API_ORIGIN="$(node -e 'console.log(new URL(process.env.REACT_APP_API_URL).origin)')"         && sed -i "s#connect-src 'self'#connect-src 'self' ${API_ORIGIN}#" public/serve.json ;;     esac     && npm run build
+#26 0.241 
+#26 0.241 > frontend@0.1.0 build
+#26 0.241 > INLINE_RUNTIME_CHUNK=false react-scripts build
+#26 0.241 
+#26 0.804 Creating an optimized production build...
+#26 0.862 Browserslist: browsers data (caniuse-lite) is 20 months old. Please run:
+#26 0.862   npx update-browserslist-db@latest
+#26 0.862   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+#26 5.471 Browserslist: browsers data (caniuse-lite) is 20 months old. Please run:
+#26 5.471   npx update-browserslist-db@latest
+#26 5.471   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+#26 5.737 Compiled successfully.
+#26 5.737 
+#26 5.737 File sizes after gzip:
+#26 5.737 
+#26 5.744   72.88 kB  build/static/js/main.b3c38abe.js
+#26 5.744   4.11 kB   build/static/css/main.2f0d1352.css
+#26 5.744 
+#26 5.744 The project was built assuming it is hosted at /.
+#26 5.744 You can control this with the homepage field in your package.json.
+#26 5.744 
+#26 5.744 The build folder is ready to be deployed.
+#26 5.745 You may serve it with a static server:
+#26 5.745 
+#26 5.745   npm install -g serve
+#26 5.745   serve -s build
+#26 5.745 
+#26 5.745 Find out more about deployment here:
+#26 5.745 
+#26 5.745   https://cra.link/deployment
+#26 5.745 
+#26 5.774 npm notice
+#26 5.774 npm notice New major version of npm available! 10.9.8 -> 12.2.1
+#26 5.774 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+#26 5.774 npm notice To update run: npm install -g npm@12.2.1
+#26 5.774 npm notice
+#26 DONE 5.8s
+
+#27 [frontend stage-1 3/5] RUN npm install --no-save --no-audit --no-fund serve-handler@6.1.6
+#27 CACHED
+
+#28 [frontend stage-1 4/5] COPY --from=build --chown=node:node /app/build ./build
+#28 CACHED
+
+#29 [frontend stage-1 5/5] COPY --chown=node:node server.js ./
+#29 CACHED
+
+#30 [frontend] exporting to image
+#30 exporting layers done
+#30 writing image sha256:840b767194e37217a5ba597486a30c04ff0db6c67e2e054c4b3f9907a4b3f7a0 done
+#30 naming to docker.io/library/filevault-e2e-frontend done
+#30 DONE 0.0s
+
+#31 [frontend] resolving provenance for metadata file
+#31 DONE 0.0s
+ Image filevault-e2e-frontend Built 
+ Image filevault-e2e-backend Built 
+ Network filevault-e2e_default Creating 
+ Volume filevault-e2e_backend_data Creating 
+ Volume filevault-e2e_backend_data Creating 
+ Network filevault-e2e_default Creating 
+ Volume filevault-e2e_backend_storage Creating 
+ Volume filevault-e2e_backend_storage Creating 
+ Volume filevault-e2e_backend_data Created 
+ Volume filevault-e2e_backend_data Created 
+ Volume filevault-e2e_backend_storage Created 
+ Volume filevault-e2e_backend_storage Created 
+ Network filevault-e2e_default Created 
+ Network filevault-e2e_default Created 
+ Container filevault-e2e-backend-1 Creating 
+ Container filevault-e2e-backend-1 Created 
+ Container filevault-e2e-frontend-1 Creating 
+ Container filevault-e2e-frontend-1 Created 
+ Container filevault-e2e-backend-1 Starting 
+ Container filevault-e2e-backend-1 Started 
+ Container filevault-e2e-backend-1 Waiting 
+ Container filevault-e2e-backend-1 Healthy 
+ Container filevault-e2e-frontend-1 Starting 
+ Container filevault-e2e-frontend-1 Started 
+
+Running 34 tests using 1 worker
+
+  ✓   1 [chromium] › e2e/client-access.spec.ts:45:5 › opened by another hostname, the app uses its own origin for the API (366ms)
+  ✓   2 [chromium] › e2e/client-access.spec.ts:50:5 › opened by this machine's network address, everything loads (307ms)
+  ✓   3 [chromium] › e2e/drag-drop.spec.ts:21:5 › dragging a file over the drop zone highlights it (180ms)
+  ✓   4 [chromium] › e2e/drag-drop.spec.ts:27:5 › dropping a file selects it and uploads it (276ms)
+  ✓   5 [chromium] › e2e/drag-drop.spec.ts:46:5 › dropping a file outside the drop zone does not open it (194ms)
+  ✓   6 [chromium] › e2e/drag-drop.spec.ts:56:5 › dropping a file over 10MB is refused before upload (194ms)
+  ✓   7 [chromium] › e2e/drag-drop.spec.ts:62:5 › dropping several files uses the first one (194ms)
+  ✓   8 [chromium] › e2e/multi-user.spec.ts:42:5 › one user's upload appears in the other user's list without a reload (4.9s)
+  ✓   9 [chromium] › e2e/multi-user.spec.ts:50:5 › one user's delete disappears from the other user's list without a reload (5.3s)
+  ✓  10 [chromium] › e2e/multi-user.spec.ts:59:5 › deleting a file someone else already deleted shows a message and refreshes (9.7s)
+  ✓  11 [chromium] › e2e/user-journey.spec.ts:81:5 › 0. starts from an empty vault (49ms)
+  ✓  12 [chromium] › e2e/user-journey.spec.ts:86:5 › 1. upload a file and check it is uploaded (120ms)
+  ✓  13 [chromium] › e2e/user-journey.spec.ts:94:7 › 2. Storage Savings across six uploads › b. file2 with the same content as file1 is a duplicate (112ms)
+  ✓  14 [chromium] › e2e/user-journey.spec.ts:99:7 › 2. Storage Savings across six uploads › c. file3 with different content (105ms)
+  ✓  15 [chromium] › e2e/user-journey.spec.ts:103:7 › 2. Storage Savings across six uploads › d. file3 again with the same name (119ms)
+  ✓  16 [chromium] › e2e/user-journey.spec.ts:108:7 › 2. Storage Savings across six uploads › e. file4.pdf with the same content as file1 (125ms)
+  ✓  17 [chromium] › e2e/user-journey.spec.ts:113:7 › 2. Storage Savings across six uploads › f. file5 with a name over 10,000 characters is rejected (137ms)
+  ✓  18 [chromium] › e2e/user-journey.spec.ts:125:7 › 2. Storage Savings across six uploads › totals after all uploads (39ms)
+  ✓  19 [chromium] › e2e/user-journey.spec.ts:138:7 › 3. filters › a. file1 is present (12ms)
+  ✓  20 [chromium] › e2e/user-journey.spec.ts:142:7 › 3. filters › b. number of entries for a search (2.5s)
+  ✓  21 [chromium] › e2e/user-journey.spec.ts:152:7 › 3. filters › c. min and max size around file1 (40 KB) (2.8s)
+  ✓  22 [chromium] › e2e/user-journey.spec.ts:170:7 › 3. filters › c2. min larger than max shows an error (8.5s)
+  ✓  23 [chromium] › e2e/user-journey.spec.ts:177:7 › 3. filters › d. 19 Aug 1976 to 19 Aug 1976 shows no results (1.2s)
+  ✓  24 [chromium] › e2e/user-journey.spec.ts:184:7 › 3. filters › e. today to today shows every upload (378ms)
+  ✓  25 [chromium] › e2e/user-journey.spec.ts:191:7 › 3. filters › f. tomorrow cannot be selected; the API rejects future dates (74ms)
+  ✓  26 [chromium] › e2e/user-journey.spec.ts:210:7 › 3. filters › g. newest first shows file4 at the top (374ms)
+  ✓  27 [chromium] › e2e/user-journey.spec.ts:217:7 › 3. filters › h. file type application/pdf puts file4.pdf on top (1.2s)
+  ✓  28 [chromium] › e2e/user-journey.spec.ts:225:7 › 3. filters › i. several filters at once (3.5s)
+  ✓  29 [chromium] › e2e/user-journey.spec.ts:253:7 › 4. downloads › a. file1 downloads with the right name, size and content (52ms)
+  ✓  30 [chromium] › e2e/user-journey.spec.ts:262:7 › 4. downloads › flow: two different files, then two duplicates with different names (195ms)
+  ✓  31 [chromium] › e2e/user-journey.spec.ts:276:9 › 4. downloads › b. all five entries download concurrently (367ms)
+  ✓  32 [chromium] › e2e/user-journey.spec.ts:276:9 › 4. downloads › b. all five entries download 200ms apart (1.3s)
+  ✓  33 [chromium] › e2e/user-journey.spec.ts:326:7 › 5. deletes › a + b. delete file1 then file2; stats correct after each (550ms)
+  ✓  34 [chromium] › e2e/user-journey.spec.ts:342:7 › 5. deletes › flow: delete one duplicate and one original (429ms)
+ Container filevault-e2e-frontend-1 Stopping 
+ Container filevault-e2e-frontend-1 Stopped 
+ Container filevault-e2e-frontend-1 Removing 
+ Container filevault-e2e-frontend-1 Removed 
+ Container filevault-e2e-backend-1 Stopping 
+ Container filevault-e2e-backend-1 Stopped 
+ Container filevault-e2e-backend-1 Removing 
+ Container filevault-e2e-backend-1 Removed 
+ Volume filevault-e2e_backend_storage Removing 
+ Network filevault-e2e_default Removing 
+ Volume filevault-e2e_backend_data Removing 
+ Volume filevault-e2e_backend_storage Removed 
+ Volume filevault-e2e_backend_data Removed 
+ Network filevault-e2e_default Removed 
+
+  34 passed (1.2m)

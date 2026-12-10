@@ -1,0 +1,4 @@
+-r requirements.txt
+locust>=2.20
+# JUnit XML reports for run_tests.py
+unittest-xml-reporting==3.2.0

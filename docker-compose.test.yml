@@ -1,0 +1,67 @@
+# Throwaway stack for the backend test suite: Postgres and Redis on tmpfs.
+#   docker compose -f docker-compose.test.yml run --rm tests
+#   docker compose -f docker-compose.test.yml run --rm tests --exclude-tag concurrency
+#   docker compose -f docker-compose.test.yml down -v
+
+name: filevault-test
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: test-superuser
+      VAULT_OWNER_PASSWORD: test-owner
+      VAULT_APP_PASSWORD: test-app
+      VAULT_OWNER_CREATEDB: "true"
+      VAULT_DB: vault
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off",
+              "-c", "max_connections=120"]
+    volumes:
+      - ./deploy/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    tmpfs: [/var/lib/postgresql/data]
+    networks: [testnet]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d vault"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    networks: [testnet]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  tests:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: test
+    image: filevault-app:test
+    entrypoint: ["python", "manage.py", "test", "--noinput",
+                 "--testrunner", "xmlrunner.extra.djangotestrunner.XMLTestRunner"]
+    command: []
+    working_dir: /app
+    environment:
+      DJANGO_TESTING: "true"
+      DATABASE_URL: postgres://vault_owner:test-owner@postgres:5432/vault
+      DB_APP_ROLE: vault_app
+      TEST_APP_DB_PASSWORD: test-app
+      CONCURRENCY_USERS: "20"
+      REDIS_URL: redis://redis:6379/0
+      VAULT_DATA_ROOT: /tmp/vaultdata
+      DJANGO_TEST_OUTPUT_DIR: /reports
+      DJANGO_TEST_OUTPUT_FILE_NAME: junit.xml
+    volumes:
+      - ./test_reports/backend:/reports
+    networks: [testnet]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+networks:
+  testnet: {}

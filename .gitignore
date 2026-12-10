@@ -1,0 +1,96 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Comments must be on their own line; inline comments are not supported.
+
+# ---------- Python / Django ----------
+__pycache__/
+*.py[cod]
+*.so
+.Python
+*.egg-info/
+# Python packaging output
+dist/
+venv/
+.venv/
+/backend/env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---------- Backend runtime state ----------
+# SQLite DB, its WAL side files (-wal/-shm) and the test DB
+/backend/data/
+*.sqlite3
+*.sqlite3-*
+# Uploaded blobs and .capacity.lock
+/backend/media/
+/backend/staticfiles/
+# Host-downloaded wheels for offline Docker builds (backend/fetch_wheels.sh)
+/backend/wheels/
+# Local dev data (chunks, cache) and the built SPA copied in by Docker
+/backend/vaultdata/
+/backend/frontend_build/
+
+# ---------- Node / React ----------
+node_modules/
+/frontend/build/
+/frontend/coverage/
+.eslintcache
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Playwright ----------
+/frontend/test-results/
+/frontend/playwright-report/
+/frontend/blob-report/
+/frontend/playwright/.cache/
+# Downloads and traces from E2E runs (the HTML report in test_reports/e2e/html is kept)
+/test_reports/e2e/artifacts/
+
+# ---------- Environment / secrets ----------
+.env*
+!.env.example
+
+# ---------- Logs / temp ----------
+*.log
+# ...except the committed test and load-test run logs
+!/test_reports/**/*.log
+!/load-test-reports/**/*.log
+*.bak
+*.tmp
+*~
+*.swp
+*.swo
+
+# ---------- IDE / AI tooling ----------
+.idea/
+.vscode/
+.cursor
+.claude/
+assessment.cursorrules
+interview-context.md
+base_project_requirements.md
+
+# ---------- OS junk (macOS / Windows / WSL) ----------
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*:Zone.Identifier
+
+# ---------- Local-only files ----------
+/Notes.txt
+# create_submission_zip.py output, and folders it was extracted into
+/*.zip
+/*_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/
+# LightHousePageReport.pdf is intentionally included in the submission
+# Personal resume master documents (contain contact details)
+/Janak_Master_*.docx
+create_submission_zip.py

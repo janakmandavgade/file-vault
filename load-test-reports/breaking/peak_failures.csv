@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/api/files/types/,CatchResponseError('types returned 0'),1000,2026-10-29T03:37:12Z,2026-10-29T03:37:13Z

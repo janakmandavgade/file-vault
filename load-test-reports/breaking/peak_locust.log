@@ -1,0 +1,77 @@
+[2026-10-29 03:34:35,927] DESKTOP-0RSDT89/INFO/locust.main: Starting Locust 2.47.0
+[2026-10-29 03:34:35,959] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_94da81bba76e41c6abc8f1f89e5239e0 (index 0) reported as ready. 1 workers connected.
+[2026-10-29 03:34:35,960] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_d40f9f44c92648d8884f8e87c2fdfb7d (index 1) reported as ready. 2 workers connected.
+[2026-10-29 03:34:35,960] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_3d94aa26eb124de29b723891fc7f90dd (index 2) reported as ready. 3 workers connected.
+[2026-10-29 03:34:35,961] DESKTOP-0RSDT89/INFO/locust.runners: DESKTOP-0RSDT89_15ab43aed049473d9b0260dbe0a25a16 (index 3) reported as ready. 4 workers connected.
+[2026-10-29 03:34:36,951] DESKTOP-0RSDT89/INFO/locust.runners: Shape test starting.
+[2026-10-29 03:34:36,952] DESKTOP-0RSDT89/INFO/locust.runners: Shape worker starting
+[2026-10-29 03:34:36,963] DESKTOP-0RSDT89/INFO/locust.runners: Shape test updating to 1000 users at 500.00 spawn rate
+[2026-10-29 03:34:36,967] DESKTOP-0RSDT89/INFO/locust.runners: Sending spawn jobs of 1000 users at 500.00 spawn rate to 4 ready workers
+[2026-10-29 03:34:36,970] DESKTOP-0RSDT89/WARNING/locust.runners: Your selected spawn rate is very high (>100/worker), and this is known to sometimes cause issues. Do you really need to ramp up that fast?
+[2026-10-29 03:34:38,035] DESKTOP-0RSDT89/INFO/locust.runners: All users spawned: {"SteppedUser": 1000} (1000 total users)
+[2026-10-29 03:35:07,969] DESKTOP-0RSDT89/INFO/locust.runners: Shape test updating to 2000 users at 500.00 spawn rate
+[2026-10-29 03:35:07,970] DESKTOP-0RSDT89/INFO/locust.runners: Sending spawn jobs of 2000 users at 500.00 spawn rate to 4 ready workers
+[2026-10-29 03:35:07,970] DESKTOP-0RSDT89/WARNING/locust.runners: Your selected spawn rate is very high (>100/worker), and this is known to sometimes cause issues. Do you really need to ramp up that fast?
+[2026-10-29 03:35:09,058] DESKTOP-0RSDT89/INFO/locust.runners: All users spawned: {"SteppedUser": 2000} (2000 total users)
+[2026-10-29 03:35:39,005] DESKTOP-0RSDT89/INFO/locust.runners: Shape test updating to 3000 users at 500.00 spawn rate
+[2026-10-29 03:35:39,006] DESKTOP-0RSDT89/INFO/locust.runners: Sending spawn jobs of 3000 users at 500.00 spawn rate to 4 ready workers
+[2026-10-29 03:35:39,006] DESKTOP-0RSDT89/WARNING/locust.runners: Your selected spawn rate is very high (>100/worker), and this is known to sometimes cause issues. Do you really need to ramp up that fast?
+[2026-10-29 03:35:40,103] DESKTOP-0RSDT89/INFO/locust.runners: All users spawned: {"SteppedUser": 3000} (3000 total users)
+[2026-10-29 03:36:10,062] DESKTOP-0RSDT89/INFO/locust.runners: Shape test updating to 4000 users at 500.00 spawn rate
+[2026-10-29 03:36:10,062] DESKTOP-0RSDT89/INFO/locust.runners: Sending spawn jobs of 4000 users at 500.00 spawn rate to 4 ready workers
+[2026-10-29 03:36:10,063] DESKTOP-0RSDT89/WARNING/locust.runners: Your selected spawn rate is very high (>100/worker), and this is known to sometimes cause issues. Do you really need to ramp up that fast?
+[2026-10-29 03:36:11,130] DESKTOP-0RSDT89/INFO/locust.runners: All users spawned: {"SteppedUser": 4000} (4000 total users)
+[2026-10-29 03:36:41,105] DESKTOP-0RSDT89/INFO/locust.runners: Shape test updating to 5000 users at 500.00 spawn rate
+[2026-10-29 03:36:41,106] DESKTOP-0RSDT89/INFO/locust.runners: Sending spawn jobs of 5000 users at 500.00 spawn rate to 4 ready workers
+[2026-10-29 03:36:41,106] DESKTOP-0RSDT89/WARNING/locust.runners: Your selected spawn rate is very high (>100/worker), and this is known to sometimes cause issues. Do you really need to ramp up that fast?
+[2026-10-29 03:36:42,183] DESKTOP-0RSDT89/INFO/locust.runners: All users spawned: {"SteppedUser": 5000} (5000 total users)
+[2026-10-29 03:37:12,144] DESKTOP-0RSDT89/INFO/locust.runners: Shape test updating to 6000 users at 500.00 spawn rate
+[2026-10-29 03:37:12,144] DESKTOP-0RSDT89/INFO/locust.runners: Sending spawn jobs of 6000 users at 500.00 spawn rate to 4 ready workers
+[2026-10-29 03:37:12,145] DESKTOP-0RSDT89/WARNING/locust.runners: Your selected spawn rate is very high (>100/worker), and this is known to sometimes cause issues. Do you really need to ramp up that fast?
+[2026-10-29 03:37:13,324] DESKTOP-0RSDT89/INFO/locust.runners: All users spawned: {"SteppedUser": 6000} (6000 total users)
+[2026-10-29 03:37:43,221] DESKTOP-0RSDT89/INFO/locust.runners: Shape test stopping
+[2026-10-29 03:37:43,237] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:37:43,245] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:37:43,266] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:37:43,267] DESKTOP-0RSDT89/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-10-29 03:37:43,723] DESKTOP-0RSDT89/INFO/locust.main: Shape test completed, shutting down
+[2026-10-29 03:37:44,776] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/files/ [upload duplicate]                                                  7908     0(0.00%) |   2384       2    4222   3100 |   42.90        0.00
+POST     /api/files/ [upload unique]                                                     7881     0(0.00%) |   2398       3    4240   3000 |   42.76        0.00
+GET      /api/files/?[combined filters]                                                 19760     0(0.00%) |   2365       4    4241   2700 |  107.20        0.00
+GET      /api/files/?page=[n]                                                           38968     0(0.00%) |   2356       3    4244   2600 |  211.41        0.00
+GET      /api/files/?search=[term]                                                      23451     0(0.00%) |   2364       2    4239   2700 |  127.23        0.00
+DELETE   /api/files/[id]/ [delete]                                                       2857     0(0.00%) |   2580       3    4134   3500 |   15.50        0.00
+GET      /api/files/[id]/download/                                                       5663     0(0.00%) |   2558       2    4218   3500 |   30.72        0.00
+GET      /api/files/stats/                                                              11588     0(0.00%) |   2356       2    4216   2600 |   62.87        0.00
+GET      /api/files/types/                                                               5000 1000(20.00%) |   7071      38   30162   1400 |   27.13        5.43
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    123076  1000(0.81%) |   2570       2   30162   2600 |  667.71        5.43
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/files/ [upload duplicate]                                                       3100   3600   3600   3700   3800   3800   3900   3900   4100   4200   4200   7908
+POST     /api/files/ [upload unique]                                                          3000   3600   3700   3700   3800   3800   3900   3900   4200   4200   4200   7881
+GET      /api/files/?[combined filters]                                                       2700   3600   3700   3700   3800   3800   3900   3900   4200   4200   4200  19760
+GET      /api/files/?page=[n]                                                                 2600   3600   3700   3700   3800   3800   3900   3900   4200   4200   4200  38968
+GET      /api/files/?search=[term]                                                            2700   3600   3700   3700   3800   3800   3900   3900   4100   4200   4200  23451
+DELETE   /api/files/[id]/ [delete]                                                            3500   3600   3700   3700   3800   3800   3900   3900   4100   4100   4100   2857
+GET      /api/files/[id]/download/                                                            3500   3600   3700   3700   3800   3800   3900   3900   4100   4200   4200   5663
+GET      /api/files/stats/                                                                    2600   3600   3600   3700   3800   3800   3900   3900   4100   4200   4200  11588
+GET      /api/files/types/                                                                    1400   2700   2900  30000  30000  30000  30000  30000  30000  30000  30000   5000
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           2600   3600   3700   3700   3800   3800   3900   4100  30000  30000  30000 123076
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+1000               GET /api/files/types/: 'types returned 0'                                                           
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+[2026-10-29 03:37:50,306] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+[2026-10-29 03:37:50,310] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+[2026-10-29 03:37:50,310] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)
+[2026-10-29 03:37:50,324] DESKTOP-0RSDT89/INFO/locust.main: Shutting down (exit code 0)

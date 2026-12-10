@@ -1,0 +1,10 @@
+# Pure-Python or with manylinux wheels for both x86_64 (amd64) and aarch64 (arm64).
+Django==5.2.20
+djangorestframework==3.17.2
+django-filter==26.2
+dj-database-url==3.1.2
+psycopg[binary]==3.3.10
+redis[hiredis]==6.4.0
+gunicorn==27.0.1
+whitenoise==6.12.0
+cryptography==51.0.1

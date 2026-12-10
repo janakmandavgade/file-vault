@@ -1,0 +1,13 @@
+PASS src/components/FileUpload.test.tsx (10.392 s)
+PASS src/components/FileList.test.tsx (10.411 s)
+PASS src/components/StorageStats.test.tsx (13.768 s)
+PASS src/components/SearchFilters.test.tsx (16.862 s)
+PASS src/services/fileService.test.ts (12.525 s)
+PASS src/utils/format.test.ts (13.606 s)
+PASS src/hooks/useDebounce.test.ts (19.503 s)
+
+Test Suites: 7 passed, 7 total
+Tests:       63 passed, 63 total
+Snapshots:   0 total
+Time:        35.754 s
+Ran all test suites.
