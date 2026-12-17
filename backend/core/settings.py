@@ -45,6 +45,10 @@ if not SECRET_KEY:
         raise ImproperlyConfigured('DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is off.')
 
 ALLOWED_HOSTS = env_list('DJANGO_ALLOWED_HOSTS', '*')
+# The container healthcheck calls http://127.0.0.1:8000 from inside; keep it
+# working when ALLOWED_HOSTS is restricted to the public domain.
+if '*' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS += ['127.0.0.1', 'localhost']
 CSRF_TRUSTED_ORIGINS = env_list('DJANGO_CSRF_TRUSTED_ORIGINS')
 
 INSTALLED_APPS = [

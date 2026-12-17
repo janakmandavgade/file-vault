@@ -19,3 +19,8 @@
 		}
 	}
 }
+
+# Extra sites (other apps on this VM): one file per site in deploy/caddy/sites/,
+# named *.caddy. Those files are git-ignored, so each server keeps its own.
+# See deploy/caddy/sites/example.caddy.sample.
+import /etc/caddy/sites/*.caddy

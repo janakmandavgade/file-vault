@@ -1,0 +1,18 @@
+# Copy to <name>.caddy (e.g. otherapp.caddy), edit, then reload Caddy:
+#   docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+# Needs a DNS A record for the name pointing at this VM. Caddy gets the
+# certificate itself; no extra firewall ports are needed.
+
+# A) The other app runs in Docker on the "filevault_edge" network:
+#      docker run -d --name otherapp --network filevault_edge <image>
+#    (or in its compose file: networks: {default: {name: filevault_edge, external: true}})
+otherapp.<yourname>.dedyn.io {
+	reverse_proxy otherapp:3000
+}
+
+# B) The other app runs directly on the VM. It must listen on the Docker
+#    bridge (0.0.0.0 or 172.17.0.1), not only 127.0.0.1; keep that port closed
+#    in the OCI security list so it is reachable only through Caddy.
+# otherapp2.<yourname>.dedyn.io {
+# 	reverse_proxy host.docker.internal:3001
+# }

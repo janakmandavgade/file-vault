@@ -179,9 +179,14 @@ services:
       - "443:443/udp"
     volumes:
       - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Extra sites for other apps on the VM (*.caddy, git-ignored).
+      - ./deploy/caddy/sites:/etc/caddy/sites:ro
       - caddydata:/data
       - caddyconfig:/config
     networks: [edge]
+    # Lets extra sites proxy to apps running directly on the VM.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       app: {condition: service_healthy}
     mem_limit: 128m

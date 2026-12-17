@@ -94,3 +94,6 @@ $RECYCLE.BIN/
 # Personal resume master documents (contain contact details)
 /Janak_Master_*.docx
 create_submission_zip.py
+
+# Per-server Caddy sites (see deploy/caddy/sites/example.caddy.sample)
+deploy/caddy/sites/*.caddy

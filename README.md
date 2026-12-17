@@ -274,6 +274,26 @@ Sign-up is open but rate-limited (`THROTTLE_SIGNUP_IP`, default 10 per hour per 
 
 To close sign-ups after creating your accounts, set `SIGNUP_ENABLED=false` and run `docker compose up -d`.
 
+### 8. Host other apps on the same VM (optional)
+
+Caddy owns ports 80 and 443 but can front any number of apps, one subdomain each, each with its own certificate. No extra firewall ports are needed.
+
+1. Add a DNS `A` record for the new name (e.g. subname `otherapp` in deSEC) pointing at the VM.
+2. Copy the sample and edit the name and upstream:
+
+   ```bash
+   cp deploy/caddy/sites/example.caddy.sample deploy/caddy/sites/otherapp.caddy
+   ```
+
+   The upstream is either a container on the `filevault_edge` network (`reverse_proxy otherapp:3000`) or a process on the VM itself (`reverse_proxy host.docker.internal:3001`, listening on the Docker bridge, not only `127.0.0.1`).
+3. Reload Caddy:
+
+   ```bash
+   docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+   ```
+
+`deploy/caddy/sites/*.caddy` is git-ignored, so `git pull` never touches your per-server sites.
+
 ---
 
 ## Setup on a local PC (x86_64)
@@ -480,6 +500,6 @@ backend/
   Dockerfile    multi-stage: builds the React app, then the Django image (amd64 + arm64)
   start.sh      entrypoint: web | worker | migrate
 frontend/       React 18 + TypeScript SPA (router, auth pages, uploader, file browser), Jest and Playwright tests
-deploy/         Postgres role/DB bootstrap, Caddyfile
+deploy/         Postgres role/DB bootstrap, Caddyfile (+ caddy/sites/ for extra apps)
 docker-compose.yml        production stack;  docker-compose.test.yml  backend test stack
 ```
