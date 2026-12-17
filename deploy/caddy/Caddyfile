@@ -1,5 +1,7 @@
 # Automatic HTTPS (Let's Encrypt) for $DOMAIN, proxying to the app.
 # Point the domain's A record at the VM and open ports 80 and 443 first.
+# DOMAIN may list several names, comma-separated, e.g.
+#   www.filevault.<yourname>.dedyn.io, filevault.<yourname>.dedyn.io
 {$DOMAIN} {
 	request_body {
 		max_size 16MB
