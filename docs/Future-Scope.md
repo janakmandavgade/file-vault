@@ -186,7 +186,7 @@ Problem: today the vault runs with compose on a laptop. State lives in two Docke
 - An EBS gp3 volume mounted at `/var/lib/docker/volumes` (or bind mounts for `/app/media`, `/app/data`). Daily EBS snapshots via Data Lifecycle Manager, plus an hourly `sqlite3 .backup` to S3 (a consistent backup in WAL mode).
 - An ALB in front, with an ACM TLS certificate, a target group on port 3000 (`server.js`), and a health check on `/`. Backend port 8000 is not exposed: remove `0.0.0.0:8000` from compose and keep it on the compose network.
 - Secrets: `DJANGO_SECRET_KEY` and `DJANGO_FILE_ENCRYPTION_KEY` come from AWS Secrets Manager, pulled at boot by a systemd unit into an env file with `0600`. Never bake them into the AMI.
-- Settings: `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS=www.filevault.<yourname>.dedyn.io`, `DJANGO_CORS_ALLOWED_ORIGINS` set, and `x-forwarded-proto` honoured (`SECURE_PROXY_SSL_HEADER`), because `server.js` currently hard-codes `'http'`.
+- Settings: `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS=filevault.<yourname>.dedyn.io`, `DJANGO_CORS_ALLOWED_ORIGINS` set, and `x-forwarded-proto` honoured (`SECURE_PROXY_SSL_HEADER`), because `server.js` currently hard-codes `'http'`.
 - CloudWatch agent for logs and disk metrics, with an alarm at 90% disk (ahead of the 98% guard).
 - Limit: this cannot scale past one instance. SQLite and `flock` are host-local, and two hosts on a shared EFS volume would break SQLite locking.
 
@@ -521,7 +521,7 @@ Problem: agents (Claude, IDE assistants, internal automations) should be able to
 
 Proposed design: a separate service, `filevault-mcp` (Python `mcp` SDK / FastMCP), that is a thin client of the existing REST API. It has no business logic and no DB access, so dedup, scanning, ACLs, quota and audit stay enforced in one place.
 
-- Transports: `stdio` for local use (e.g. `claude mcp add filevault -- filevault-mcp --api-url http://localhost:3000/api`) and Streamable HTTP for remote use (`https://www.filevault.<yourname>.dedyn.io/mcp`), with OAuth 2.1 (MCP authorization spec) against the same IdP as item 5. The MCP server exchanges or forwards the user's token to the API, so agents act as the user and never as a superuser.
+- Transports: `stdio` for local use (e.g. `claude mcp add filevault -- filevault-mcp --api-url http://localhost:3000/api`) and Streamable HTTP for remote use (`https://filevault.<yourname>.dedyn.io/mcp`), with OAuth 2.1 (MCP authorization spec) against the same IdP as item 5. The MCP server exchanges or forwards the user's token to the API, so agents act as the user and never as a superuser.
 - Progressive disclosure through a tool menu. Only three tools are always loaded:
 
 | Always-loaded tool | Purpose |

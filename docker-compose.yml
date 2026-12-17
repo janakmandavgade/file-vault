@@ -147,6 +147,12 @@ services:
     restart: unless-stopped
 
   worker:
+    # Same build as app (cached, so it is built once); without a build section
+    # compose would try to pull filevault-app from Docker Hub and fail.
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: app
     image: filevault-app:latest
     command: ["worker"]
     environment:

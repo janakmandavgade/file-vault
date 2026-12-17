@@ -223,34 +223,34 @@ chmod 600 .env
 
 ### 6a. Start with HTTPS (recommended; needs a domain)
 
-Any domain works. The steps below use a free [deSEC](https://desec.io) `dedyn.io` name, written here as `<yourname>.dedyn.io`, with the app on the sub-subdomain `www.filevault.<yourname>.dedyn.io`. Substitute your own name everywhere.
+Any domain works. The steps below use a free [deSEC](https://desec.io) `dedyn.io` name, written here as `<yourname>.dedyn.io`, with the app on the subdomain `filevault.<yourname>.dedyn.io`. Substitute your own name everywhere.
 
 1. **Give the VM a stable IP.** In the OCI console, open the instance's VNIC → **IPv4 addresses** → edit the public IP and switch it to a **reserved** public IP (free in Always Free). An ephemeral IP can change if the instance is recreated, and the DNS record would then point nowhere.
 2. **Create the DNS record.** Sign in at [desec.io](https://desec.io), open the `<yourname>.dedyn.io` domain and add a record set:
-   - Type `A`, Subname `www.filevault`, Value: the VM's public IP, TTL: the minimum offered (3600 is fine).
-   - Optional: also add `A` for subname `filevault` (same IP) if you want the shorter name to work too (see step 3).
+   - Type `A`, Subname `filevault`, Value: the VM's public IP, TTL: the minimum offered (3600 is fine).
+   - Optional: also add `A` for subname `www.filevault` (same IP) if you want the `www.` name to work too (see step 3).
 
    Because `dedyn.io` is on the Public Suffix List, `<yourname>.dedyn.io` counts as your own registered domain, so Let's Encrypt issues certificates for any name under it. No DNS-01 plugin or API token is needed: Caddy uses the HTTP-01 challenge on port 80.
 
    Check that it resolves before going on (it can take a few minutes):
 
    ```bash
-   dig +short www.filevault.<yourname>.dedyn.io     # must print the VM's public IP
+   dig +short filevault.<yourname>.dedyn.io     # must print the VM's public IP
    ```
 
 3. Set these in `.env`:
 
 ```dotenv
-DOMAIN=www.filevault.<yourname>.dedyn.io
-DJANGO_ALLOWED_HOSTS=www.filevault.<yourname>.dedyn.io
-DJANGO_CSRF_TRUSTED_ORIGINS=https://www.filevault.<yourname>.dedyn.io
+DOMAIN=filevault.<yourname>.dedyn.io
+DJANGO_ALLOWED_HOSTS=filevault.<yourname>.dedyn.io
+DJANGO_CSRF_TRUSTED_ORIGINS=https://filevault.<yourname>.dedyn.io
 DJANGO_SECURE_COOKIES=true
 DJANGO_BEHIND_TLS_PROXY=true
 TRUSTED_PROXY_COUNT=1
 APP_BIND=127.0.0.1
 ```
 
-   To serve both names, list them comma-separated in every one of those three variables, for example `DOMAIN=www.filevault.<yourname>.dedyn.io, filevault.<yourname>.dedyn.io` and `DJANGO_CSRF_TRUSTED_ORIGINS=https://www.filevault.<yourname>.dedyn.io,https://filevault.<yourname>.dedyn.io`. Caddy gets a certificate for each.
+   To serve both names, list them comma-separated in every one of those three variables, for example `DOMAIN=filevault.<yourname>.dedyn.io, www.filevault.<yourname>.dedyn.io` and `DJANGO_CSRF_TRUSTED_ORIGINS=https://filevault.<yourname>.dedyn.io,https://www.filevault.<yourname>.dedyn.io`. Caddy gets a certificate for each.
 
 4. Start the stack. Ports 80 and 443 must be open in both the security list (step 1) and `iptables` (step 2), or certificate issuance fails.
 
@@ -260,7 +260,7 @@ docker compose ps                             # all services should be "healthy"
 docker compose logs -f caddy                  # wait for "certificate obtained successfully"
 ```
 
-5. Open `https://www.filevault.<yourname>.dedyn.io` and create your account.
+5. Open `https://filevault.<yourname>.dedyn.io` and create your account.
 
 ### 6b. Or start over plain HTTP (testing only)
 
@@ -329,9 +329,9 @@ All settings are environment variables, read from `.env` by compose.
 | `FILE_ENCRYPTION_OLD_KEYS` | empty | Retired keys that can still decrypt (comma-separated) |
 | `POSTGRES_PASSWORD`, `VAULT_OWNER_PASSWORD`, `VAULT_APP_PASSWORD`, `REDIS_PASSWORD` | **required** | Database passwords. The owner role runs migrations and the worker; the app role is subject to RLS. |
 | `APP_BIND` / `APP_PORT` | `127.0.0.1` / `8000` | Where the app's HTTP port is published |
-| `DOMAIN` | `localhost` | Caddy's site address (tls profile), e.g. `www.filevault.<yourname>.dedyn.io` |
+| `DOMAIN` | `localhost` | Caddy's site address (tls profile), e.g. `filevault.<yourname>.dedyn.io` |
 | `DJANGO_ALLOWED_HOSTS` | `*` | Host header allow-list |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | empty | e.g. `https://www.filevault.<yourname>.dedyn.io` |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | empty | e.g. `https://filevault.<yourname>.dedyn.io` |
 | `DJANGO_SECURE_COOKIES` | `false` | `true` behind HTTPS |
 | `DJANGO_BEHIND_TLS_PROXY` | `false` | Trust `X-Forwarded-Proto` from Caddy |
 | `TRUSTED_PROXY_COUNT` | `0` | `1` behind Caddy, so rate limits use the client IP |
@@ -462,7 +462,7 @@ Every endpoint is under `/api/`.
 - **The VM page doesn't load.**
   - Check both the VCN security list and the instance's `iptables` (step 2).
   - Check `docker compose ps` and `docker compose logs app`.
-- **Login returns 403 "CSRF verification failed" over HTTPS.** Set `DJANGO_CSRF_TRUSTED_ORIGINS=https://www.filevault.<yourname>.dedyn.io` (your `DOMAIN`, with `https://`), `DJANGO_BEHIND_TLS_PROXY=true` and `DJANGO_SECURE_COOKIES=true`.
+- **Login returns 403 "CSRF verification failed" over HTTPS.** Set `DJANGO_CSRF_TRUSTED_ORIGINS=https://filevault.<yourname>.dedyn.io` (your `DOMAIN`, with `https://`), `DJANGO_BEHIND_TLS_PROXY=true` and `DJANGO_SECURE_COOKIES=true`.
 - **Everyone gets rate-limited together behind Caddy.** Set `TRUSTED_PROXY_COUNT=1`.
 - **"You signed in on another device".** This is expected: each username may be signed in on one device at a time.
 - **Uploads fail with 507.** The user is over quota, or the data disk is above `STORAGE_MAX_USAGE_PERCENT`.
